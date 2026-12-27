@@ -1,0 +1,4 @@
+# Stage 8 MCP SDK baseline. Keep the protocol client on the stable v1 API.
+# The project intentionally uses an upper bound below v2 until the migration
+# is explicitly reviewed against the QCopilot security adapters.
+mcp==1.28.1

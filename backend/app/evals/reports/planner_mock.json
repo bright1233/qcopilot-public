@@ -1,0 +1,19 @@
+{
+  "provider": "mock",
+  "model": "mock-model",
+  "prompt_version": "v1",
+  "test_set_version": "planner_cases_v1",
+  "timestamp": "2026-08-15T12:25:35.507695+00:00",
+  "status": "PASS",
+  "total": 20,
+  "plan_valid_rate": 1.0,
+  "tool_valid_rate": 1.0,
+  "dependency_valid_rate": 1.0,
+  "dag_valid_rate": 1.0,
+  "confirmation_accuracy": 1.0,
+  "hallucinated_tool_rate": 0.0,
+  "repair_rate": 0.0,
+  "latency_p50": 1,
+  "latency_p95": 2,
+  "failed_cases": []
+}

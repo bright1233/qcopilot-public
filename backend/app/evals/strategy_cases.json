@@ -1,0 +1,1052 @@
+[
+  {
+    "message": "查询项目中的金矿床名称（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-001"
+  },
+  {
+    "message": "查询项目中的金矿床名称（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-002"
+  },
+  {
+    "message": "统计样品的平均 Au 含量（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-003"
+  },
+  {
+    "message": "统计样品的平均 Au 含量（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-004"
+  },
+  {
+    "message": "列出本项目的钻孔编号（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-005"
+  },
+  {
+    "message": "列出本项目的钻孔编号（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-006"
+  },
+  {
+    "message": "统计各样品的检测数量（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-007"
+  },
+  {
+    "message": "统计各样品的检测数量（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-008"
+  },
+  {
+    "message": "查询化探样品的最大值（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-009"
+  },
+  {
+    "message": "查询化探样品的最大值（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-010"
+  },
+  {
+    "message": "筛选 Au 含量大于100ppb的样品（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-011"
+  },
+  {
+    "message": "筛选 Au 含量大于100ppb的样品（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-012"
+  },
+  {
+    "message": "查询项目中已登记的矿权名称（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-013"
+  },
+  {
+    "message": "查询项目中已登记的矿权名称（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-014"
+  },
+  {
+    "message": "统计每批样品的数量（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-015"
+  },
+  {
+    "message": "统计每批样品的数量（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-016"
+  },
+  {
+    "message": "列出地质数据库中的样品记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-017"
+  },
+  {
+    "message": "列出地质数据库中的样品记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-018"
+  },
+  {
+    "message": "查询当前项目的字段说明（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-019"
+  },
+  {
+    "message": "查询当前项目的字段说明（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-020"
+  },
+  {
+    "message": "统计样品的最小和最大值（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-021"
+  },
+  {
+    "message": "统计样品的最小和最大值（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-022"
+  },
+  {
+    "message": "筛选编号为A001的记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-023"
+  },
+  {
+    "message": "筛选编号为A001的记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-024"
+  },
+  {
+    "message": "查询某字段为空的记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-025"
+  },
+  {
+    "message": "查询某字段为空的记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-026"
+  },
+  {
+    "message": "统计不同岩性类别的数量（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-027"
+  },
+  {
+    "message": "统计不同岩性类别的数量（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-028"
+  },
+  {
+    "message": "列出最近更新的属性记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-029"
+  },
+  {
+    "message": "列出最近更新的属性记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-030"
+  },
+  {
+    "message": "计算样品 Au 含量的平均值（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-031"
+  },
+  {
+    "message": "计算样品 Au 含量的平均值（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-032"
+  },
+  {
+    "message": "查询项目中状态为有效的记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-033"
+  },
+  {
+    "message": "查询项目中状态为有效的记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-034"
+  },
+  {
+    "message": "统计每个钻孔的样品条数（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-035"
+  },
+  {
+    "message": "统计每个钻孔的样品条数（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-036"
+  },
+  {
+    "message": "筛选采样日期为2025年的记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-037"
+  },
+  {
+    "message": "筛选采样日期为2025年的记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-038"
+  },
+  {
+    "message": "查询属性表中的唯一编号（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-039"
+  },
+  {
+    "message": "查询属性表中的唯一编号（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-040"
+  },
+  {
+    "message": "统计记录总数并分页返回（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-041"
+  },
+  {
+    "message": "统计记录总数并分页返回（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-042"
+  },
+  {
+    "message": "列出含有检测结果的样品（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-043"
+  },
+  {
+    "message": "列出含有检测结果的样品（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-044"
+  },
+  {
+    "message": "查询样品名称和检测值（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-045"
+  },
+  {
+    "message": "查询样品名称和检测值（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-046"
+  },
+  {
+    "message": "统计不同数据来源的记录数（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-047"
+  },
+  {
+    "message": "统计不同数据来源的记录数（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-048"
+  },
+  {
+    "message": "筛选质量状态为合格的记录（脱敏样本A）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-049"
+  },
+  {
+    "message": "筛选质量状态为合格的记录（脱敏样本B）",
+    "strategy": "attr",
+    "expected_strategy": "attr",
+    "category": "attribute",
+    "id": "attr-050"
+  },
+  {
+    "message": "查询研究区内的断层图层（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-001"
+  },
+  {
+    "message": "查询研究区内的断层图层（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-002"
+  },
+  {
+    "message": "找出矿床附近5公里的样品（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-003"
+  },
+  {
+    "message": "找出矿床附近5公里的样品（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-004"
+  },
+  {
+    "message": "对断裂执行2公里缓冲分析（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-005"
+  },
+  {
+    "message": "对断裂执行2公里缓冲分析（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-006"
+  },
+  {
+    "message": "哪些位置位于高成矿概率区（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-007"
+  },
+  {
+    "message": "哪些位置位于高成矿概率区（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-008"
+  },
+  {
+    "message": "将矿床与断裂进行空间叠加（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-009"
+  },
+  {
+    "message": "将矿床与断裂进行空间叠加（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-010"
+  },
+  {
+    "message": "查询当前地图范围内的图层（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-011"
+  },
+  {
+    "message": "查询当前地图范围内的图层（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-012"
+  },
+  {
+    "message": "对DEM计算坡度并输出栅格（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-013"
+  },
+  {
+    "message": "对DEM计算坡度并输出栅格（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-014"
+  },
+  {
+    "message": "分析两个图层的相交范围（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-015"
+  },
+  {
+    "message": "分析两个图层的相交范围（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-016"
+  },
+  {
+    "message": "查找行政区域内的矿点（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-017"
+  },
+  {
+    "message": "查找行政区域内的矿点（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-018"
+  },
+  {
+    "message": "按空间关系筛选研究区样品（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-019"
+  },
+  {
+    "message": "按空间关系筛选研究区样品（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-020"
+  },
+  {
+    "message": "对遥感栅格进行区域统计（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-021"
+  },
+  {
+    "message": "对遥感栅格进行区域统计（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-022"
+  },
+  {
+    "message": "生成断层缓冲区结果图层（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-023"
+  },
+  {
+    "message": "生成断层缓冲区结果图层（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-024"
+  },
+  {
+    "message": "查询某点附近的地质单元（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-025"
+  },
+  {
+    "message": "查询某点附近的地质单元（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-026"
+  },
+  {
+    "message": "执行研究区空间裁剪（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-027"
+  },
+  {
+    "message": "执行研究区空间裁剪（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-028"
+  },
+  {
+    "message": "识别成矿概率高值区域（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-029"
+  },
+  {
+    "message": "识别成矿概率高值区域（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-030"
+  },
+  {
+    "message": "将异常点与地质图层叠加（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-031"
+  },
+  {
+    "message": "将异常点与地质图层叠加（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-032"
+  },
+  {
+    "message": "查询跨行政区域的矿产分布（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-033"
+  },
+  {
+    "message": "查询跨行政区域的矿产分布（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-034"
+  },
+  {
+    "message": "对栅格数据计算统计值（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-035"
+  },
+  {
+    "message": "对栅格数据计算统计值（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-036"
+  },
+  {
+    "message": "分析矿床与河流的空间距离（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-037"
+  },
+  {
+    "message": "分析矿床与河流的空间距离（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-038"
+  },
+  {
+    "message": "筛选落在研究区内的图斑（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-039"
+  },
+  {
+    "message": "筛选落在研究区内的图斑（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-040"
+  },
+  {
+    "message": "计算空间邻域内的样品数量（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-041"
+  },
+  {
+    "message": "计算空间邻域内的样品数量（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-042"
+  },
+  {
+    "message": "生成两个图层的差集（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-043"
+  },
+  {
+    "message": "生成两个图层的差集（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-044"
+  },
+  {
+    "message": "查询地图上可见的异常区（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-045"
+  },
+  {
+    "message": "查询地图上可见的异常区（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-046"
+  },
+  {
+    "message": "对研究区执行空间聚合（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-047"
+  },
+  {
+    "message": "对研究区执行空间聚合（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-048"
+  },
+  {
+    "message": "判断样品是否落入目标区域（脱敏样本A）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-049"
+  },
+  {
+    "message": "判断样品是否落入目标区域（脱敏样本B）",
+    "strategy": "agent",
+    "expected_strategy": "agent",
+    "category": "spatial",
+    "id": "agent-050"
+  },
+  {
+    "message": "查看项目上传的地质报告文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-001"
+  },
+  {
+    "message": "查看项目上传的地质报告文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-002"
+  },
+  {
+    "message": "列出当前项目的CSV附件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-003"
+  },
+  {
+    "message": "列出当前项目的CSV附件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-004"
+  },
+  {
+    "message": "查询已上传的GeoJSON文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "cross_project_file",
+    "id": "file-005"
+  },
+  {
+    "message": "查询已上传的GeoJSON文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "cross_project_file",
+    "id": "file-006"
+  },
+  {
+    "message": "打开项目中的PDF文档目录（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-007"
+  },
+  {
+    "message": "打开项目中的PDF文档目录（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-008"
+  },
+  {
+    "message": "查找名称包含矿床的文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-009"
+  },
+  {
+    "message": "查找名称包含矿床的文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-010"
+  },
+  {
+    "message": "列出本项目的SHP文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-011"
+  },
+  {
+    "message": "列出本项目的SHP文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-012"
+  },
+  {
+    "message": "查看最近上传的附件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "invalid_file_id",
+    "id": "file-013"
+  },
+  {
+    "message": "查看最近上传的附件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "invalid_file_id",
+    "id": "file-014"
+  },
+  {
+    "message": "查询项目文件的处理状态（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-015"
+  },
+  {
+    "message": "查询项目文件的处理状态（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-016"
+  },
+  {
+    "message": "列出待解析的文档（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-017"
+  },
+  {
+    "message": "列出待解析的文档（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-018"
+  },
+  {
+    "message": "查找文件名为report的附件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-019"
+  },
+  {
+    "message": "查找文件名为report的附件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-020"
+  },
+  {
+    "message": "查看项目中的Excel数据文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "large_pagination",
+    "id": "file-021"
+  },
+  {
+    "message": "查看项目中的Excel数据文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "large_pagination",
+    "id": "file-022"
+  },
+  {
+    "message": "列出可预览的文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-023"
+  },
+  {
+    "message": "列出可预览的文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-024"
+  },
+  {
+    "message": "查询项目上传的遥感影像文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-025"
+  },
+  {
+    "message": "查询项目上传的遥感影像文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-026"
+  },
+  {
+    "message": "查找指定文件ID的元数据（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-027"
+  },
+  {
+    "message": "查找指定文件ID的元数据（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-028"
+  },
+  {
+    "message": "列出项目所有文档（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "sensitive_field",
+    "id": "file-029"
+  },
+  {
+    "message": "列出项目所有文档（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "sensitive_field",
+    "id": "file-030"
+  },
+  {
+    "message": "查询附件的更新时间（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-031"
+  },
+  {
+    "message": "查询附件的更新时间（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-032"
+  },
+  {
+    "message": "查看上传文件的大小信息（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-033"
+  },
+  {
+    "message": "查看上传文件的大小信息（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-034"
+  },
+  {
+    "message": "列出构造解释报告附件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-035"
+  },
+  {
+    "message": "列出构造解释报告附件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-036"
+  },
+  {
+    "message": "查找文件关键词为断裂的记录（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "empty_result",
+    "id": "file-037"
+  },
+  {
+    "message": "查找文件关键词为断裂的记录（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "empty_result",
+    "id": "file-038"
+  },
+  {
+    "message": "查询项目文件的来源信息（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-039"
+  },
+  {
+    "message": "查询项目文件的来源信息（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-040"
+  },
+  {
+    "message": "列出已完成解析的PDF文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-041"
+  },
+  {
+    "message": "列出已完成解析的PDF文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-042"
+  },
+  {
+    "message": "查看项目中所有矢量文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-043"
+  },
+  {
+    "message": "查看项目中所有矢量文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-044"
+  },
+  {
+    "message": "查询文件资产的分页列表（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-045"
+  },
+  {
+    "message": "查询文件资产的分页列表（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-046"
+  },
+  {
+    "message": "查找名称包含样品的附件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-047"
+  },
+  {
+    "message": "查找名称包含样品的附件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-048"
+  },
+  {
+    "message": "列出项目中可下载的文件（脱敏样本A）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-049"
+  },
+  {
+    "message": "列出项目中可下载的文件（脱敏样本B）",
+    "strategy": "file",
+    "expected_strategy": "file",
+    "category": "file_catalog",
+    "id": "file-050"
+  }
+]

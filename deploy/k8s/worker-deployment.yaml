@@ -1,0 +1,471 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-worker
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: gis-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: gis-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: gis-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gis-worker
+          image: qcopilot/backend:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=gis.default", "--hostname=qcopilot-gis@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "gis.default"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-knowledge-worker
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: knowledge-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: knowledge-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: knowledge-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: knowledge-worker
+          image: qcopilot/backend:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=knowledge.default", "--hostname=qcopilot-knowledge@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "knowledge.default"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-report-render
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: report-render
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: report-render
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: report-render
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: report-render
+          image: qcopilot/report-worker:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=report.render", "--hostname=qcopilot-report-render@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          env:
+            - name: QCOPILOT_REPORT_PDF_ENABLED
+              value: "true"
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "report.render"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-report-worker
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: report-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: report-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: report-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: report-worker
+          image: qcopilot/backend:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=report.default", "--hostname=qcopilot-report@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "report.default"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-mcp-worker
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: mcp-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: mcp-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: mcp-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mcp-worker
+          image: qcopilot/backend:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=mcp.local", "--hostname=qcopilot-mcp@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "mcp.local"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-outbox-dispatcher
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: outbox-dispatcher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: outbox-dispatcher
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: outbox-dispatcher
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: outbox-dispatcher
+          image: qcopilot/backend:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.platform.outbox.runner"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          env:
+            - name: QCOPILOT_OUTBOX_ENABLED
+              value: "true"
+            - name: QCOPILOT_OUTBOX_POLL_SECONDS
+              value: "2"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.outbox.probe"]
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qcopilot-qgis-worker
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: qgis-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: qcopilot
+      app.kubernetes.io/component: qgis-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qcopilot
+        app.kubernetes.io/component: qgis-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: qgis-worker
+          image: qcopilot/qgis-worker:stage9
+          imagePullPolicy: IfNotPresent
+          command: ["celery"]
+          args: ["-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=gis.qgis", "--hostname=qcopilot-qgis@%h"]
+          envFrom:
+            - configMapRef:
+                name: qcopilot-runtime
+            - secretRef:
+                name: qcopilot-secrets
+          env:
+            - name: QCOPILOT_CELERY_WORKER_ROLE
+              value: qgis
+          volumeMounts:
+            - name: artifacts
+              mountPath: /var/lib/qcopilot
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "4"
+              memory: 4Gi
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "app.platform.jobs.queue_probe", "--queue", "gis.qgis"]
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 45
+            periodSeconds: 30
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: qcopilot-artifacts

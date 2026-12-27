@@ -1,0 +1,43 @@
+# Build the QGIS worker from a QGIS distribution that also provides Python
+# 3.11+.  The base image is configurable because QGIS images are usually
+# supplied by the deployment platform and are not part of the application
+# source repository.
+ARG QGIS_BASE_IMAGE=qgis/qgis:3.40-noble
+FROM ${QGIS_BASE_IMAGE} AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /opt/qcopilot/backend
+
+COPY backend/pyproject.toml ./pyproject.toml
+COPY backend/uv.lock ./uv.lock
+COPY backend/app ./app
+COPY backend/alembic ./alembic
+COPY backend/alembic.ini ./alembic.ini
+
+# QGIS Noble ships Debian-managed pip without a RECORD file; upgrading pip
+# would try to uninstall that package and fail. uv can be installed on top
+# without replacing the system pip.
+# QGIS 3.40 Noble's osgeo.gdal_array extension is built against NumPy 1.x.
+# Keep the main Backend's NumPy 2.x constraint isolated from this worker.
+# QGIS core optionally imports Shapely, but the project's Shapely wheel is
+# compiled against NumPy 2 and is incompatible with QGIS 3.40's NumPy 1 ABI.
+RUN python3 -c "import sys; assert sys.version_info >= (3, 11), sys.version" \
+    && python3 -m pip install --break-system-packages --ignore-installed uv==0.12.23 \
+    && uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file /tmp/requirements.txt \
+    && uv pip install --system --break-system-packages --requirement /tmp/requirements.txt \
+    && python3 -m pip install --break-system-packages --ignore-installed --no-deps "numpy<2" \
+    && py_site=$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])") \
+    && rm -rf "$py_site/shapely" "$py_site"/Shapely-*.dist-info \
+    && python3 -m pip install --break-system-packages --no-deps . \
+    && groupadd --system qcopilot \
+    && useradd --system --gid qcopilot --home-dir /nonexistent --no-create-home qcopilot \
+    && mkdir -p /var/lib/qcopilot/artifacts /var/lib/qcopilot/data-assets /var/lib/qcopilot/knowledge \
+    && chown -R qcopilot:qcopilot /opt/qcopilot /var/lib/qcopilot
+
+ENV QCOPILOT_CELERY_WORKER_ROLE=qgis
+USER qcopilot
+
+CMD ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=gis.qgis", "--hostname=qcopilot-qgis@%h"]

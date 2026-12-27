@@ -1,0 +1,360 @@
+name: qcopilot
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+      args:
+        QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+        QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+    image: ${QCOPILOT_BACKEND_IMAGE:-qcopilot/backend:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+      QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+      QCOPILOT_MIGRATION_HEAD: ${QCOPILOT_MIGRATION_HEAD:-20261007_01}
+      QCOPILOT_IMAGE_DIGEST: ${QCOPILOT_IMAGE_DIGEST:-runtime-unresolved}
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      QCOPILOT_OUTBOX_ENABLED: "true"
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_AUTH_REQUIRED: "true"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      QCOPILOT_RUN_LEASE_SECONDS: "300"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_REQUEST_MAX_BODY_SIZE_BYTES: "134217728"
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    ports:
+      - "${QCOPILOT_BACKEND_PORT:-8000}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+      args:
+        QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+        QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+    image: ${QCOPILOT_BACKEND_IMAGE:-qcopilot/backend:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+      QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+      QCOPILOT_MIGRATION_HEAD: ${QCOPILOT_MIGRATION_HEAD:-20261007_01}
+      QCOPILOT_IMAGE_DIGEST: ${QCOPILOT_IMAGE_DIGEST:-runtime-unresolved}
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      QCOPILOT_RUN_LEASE_SECONDS: "300"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_REQUEST_MAX_BODY_SIZE_BYTES: "134217728"
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=gis.default", "--hostname=qcopilot-gis@%h"]
+    # This image carries the backend HTTP healthcheck, but Celery workers do
+    # not expose HTTP. Readiness is evaluated through the Celery task probe.
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  report-worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.report
+    image: ${QCOPILOT_REPORT_IMAGE:-qcopilot/report-worker:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+      QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+      QCOPILOT_MIGRATION_HEAD: ${QCOPILOT_MIGRATION_HEAD:-20261007_01}
+      QCOPILOT_IMAGE_DIGEST: ${QCOPILOT_IMAGE_DIGEST:-runtime-unresolved}
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=report.default", "--hostname=qcopilot-report@%h"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  report-render:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.report
+    image: ${QCOPILOT_REPORT_IMAGE:-qcopilot/report-worker:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+      QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+      QCOPILOT_MIGRATION_HEAD: ${QCOPILOT_MIGRATION_HEAD:-20261007_01}
+      QCOPILOT_IMAGE_DIGEST: ${QCOPILOT_IMAGE_DIGEST:-runtime-unresolved}
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_REPORT_PDF_ENABLED: "true"
+      QCOPILOT_REQUEST_MAX_BODY_SIZE_BYTES: "134217728"
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=report.render", "--hostname=qcopilot-report-render@%h"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  mcp-worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+      args:
+        QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+        QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+    image: ${QCOPILOT_BACKEND_IMAGE:-qcopilot/backend:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+      QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+      QCOPILOT_MIGRATION_HEAD: ${QCOPILOT_MIGRATION_HEAD:-20261007_01}
+      QCOPILOT_IMAGE_DIGEST: ${QCOPILOT_IMAGE_DIGEST:-runtime-unresolved}
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=mcp.local", "--hostname=qcopilot-mcp@%h"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  knowledge-worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+      args:
+        QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+        QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+    image: ${QCOPILOT_BACKEND_IMAGE:-qcopilot/backend:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      LANGGRAPH_CHECKPOINTER: postgres
+      QCOPILOT_LLM_MODE: real
+      LLM_FALLBACK_ENABLED: "false"
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=knowledge.default", "--hostname=qcopilot-knowledge@%h"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  qgis-worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.qgis
+      args:
+        QGIS_BASE_IMAGE: ${QCOPILOT_QGIS_BASE_IMAGE:-qgis/qgis:3.40-noble}
+    image: ${QCOPILOT_QGIS_IMAGE:-qcopilot/qgis-worker:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      QCOPILOT_RATE_LIMIT_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_REQUEST_MAX_BODY_SIZE_BYTES: "134217728"
+      QCOPILOT_CELERY_WORKER_ROLE: qgis
+      # QGIS Processing runs headlessly in the worker; avoid trying to connect
+      # to an X11 display when importing/initializing PyQGIS.
+      QT_QPA_PLATFORM: offscreen
+      QGIS_PREFIX_PATH: /usr
+      HOME: /tmp/qcopilot
+      XDG_RUNTIME_DIR: /tmp/runtime-qcopilot
+      QCOPILOT_ARTIFACT_ROOT: /var/lib/qcopilot/artifacts
+      QCOPILOT_DATA_ASSET_ROOT: /var/lib/qcopilot/data-assets
+      QCOPILOT_KNOWLEDGE_STORAGE_ROOT: /var/lib/qcopilot/knowledge
+    volumes:
+      - ${QCOPILOT_ARTIFACT_HOST_ROOT:-../../runtime/artifacts}:/var/lib/qcopilot/artifacts:rw
+      - ${QCOPILOT_DATA_ASSET_HOST_ROOT:-../../runtime/data-assets}:/var/lib/qcopilot/data-assets:rw
+      - ${QCOPILOT_KNOWLEDGE_HOST_ROOT:-../../runtime/knowledge-files}:/var/lib/qcopilot/knowledge:rw
+    command: ["celery", "-A", "app.platform.jobs.celery_app:celery_app", "worker", "--pool=solo", "--loglevel=INFO", "--queues=gis.qgis", "--hostname=qcopilot-qgis@%h"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  outbox-dispatcher:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+      args:
+        QCOPILOT_SOURCE_REVISION: ${QCOPILOT_SOURCE_REVISION:-workspace}
+        QCOPILOT_CONFIG_REVISION: ${QCOPILOT_CONFIG_REVISION:-follow-up-20261010}
+    image: ${QCOPILOT_BACKEND_IMAGE:-qcopilot/backend:stage9}
+    env_file:
+      - path: ${QCOPILOT_ENV_FILE:-../../backend/.env.production}
+        required: true
+      - path: ${QCOPILOT_COMPOSE_ENV_FILE:-../../backend/.env.compose}
+        required: false
+    environment:
+      APP_ENV: production
+      QCOPILOT_RUNTIME_PROFILE: production
+      QCOPILOT_REPOSITORY: postgres
+      QCOPILOT_WORKFLOW_PERSISTENCE: postgres
+      QCOPILOT_WORKFLOW_EXECUTOR: celery
+      QCOPILOT_OUTBOX_ENABLED: "true"
+      REDIS_URL: ${QCOPILOT_REDIS_URL:-redis://redis:6379/0}
+      QCOPILOT_OUTBOX_POLL_SECONDS: "2"
+    command: ["python", "-m", "app.platform.outbox.runner"]
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.frontend
+      args:
+        VITE_API_MODE: api
+        # Browser requests use the frontend origin and are proxied to
+        # backend:8000 by nginx inside the frontend container.
+        # Use the browser-safe frontend alias for local API requests. Port
+        # 6000 is rejected by Chromium as an unsafe port, even though the
+        # container still exposes it for backwards compatibility.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://127.0.0.1:8088/api/v1}
+    image: ${QCOPILOT_FRONTEND_IMAGE:-qcopilot/frontend:stage9}
+    environment:
+      BACKEND_UPSTREAM: ${QCOPILOT_BACKEND_UPSTREAM:-backend:8000}
+    ports:
+      - "${QCOPILOT_FRONTEND_PORT:-6000}:8080"
+      # Chromium-based browsers reject port 6000 as an unsafe port. Keep the
+      # requested 6000 entry point and expose a safe local browser alias.
+      - "${QCOPILOT_FRONTEND_SAFE_PORT:-8088}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy

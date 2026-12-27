@@ -1,0 +1,122 @@
+[
+  {
+    "input": "查询胶东金矿床，做5km缓冲，并结合知识库分析控矿规律。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "对断裂做2km缓冲并与Au异常叠加。",
+    "mode": "auto",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询矿床后生成空间分析工作流。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "先裁剪DEM，再计算坡度并输出结果。",
+    "mode": "auto",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询断层和矿床，叠加后结合知识库解释。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "找出距离断层2km以内且Au大于100ppb的区域。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "对当前项目做缓冲和叠加分析。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "执行多步骤空间分析流程。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询成矿概率区域并做缓冲。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "检索知识库后规划工作流分析断裂。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "组合查询、空间分析和知识库解释任务。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询金矿床并生成断裂叠加流程。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "对两个图层做空间叠加并总结。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "生成一个包含缓冲、裁剪和统计的工作流。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询区域后根据报告分析控矿规律。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "rag.search", "system.final_answer"],
+    "requires_confirmation": false
+  },
+  {
+    "input": "完成断裂缓冲并检索知识库。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "对矿床与断裂做叠加分析并形成综合回答。",
+    "mode": "auto",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "查询异常点，做空间分析，再检索项目资料。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "按工作流完成区域裁剪、缓冲和结果输出。",
+    "mode": "workflow",
+    "expected_tools": ["workflow.generate", "system.final_answer"],
+    "requires_confirmation": true
+  },
+  {
+    "input": "综合查询、缓冲、叠加与知识库分析。",
+    "mode": "auto",
+    "expected_tools": ["data.query", "workflow.generate_mock", "workflow.execute_mock", "rag.search", "system.final_answer"],
+    "requires_confirmation": true
+  }
+]

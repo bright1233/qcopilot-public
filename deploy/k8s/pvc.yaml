@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: qcopilot-artifacts
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: storage
+spec:
+  # The target cluster must provide a shared ReadWriteMany storage class.
+  # Replace this value in the release overlay when the cluster uses another
+  # provisioner; emptyDir is deliberately not an acceptable fallback.
+  storageClassName: qcopilot-shared
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Gi

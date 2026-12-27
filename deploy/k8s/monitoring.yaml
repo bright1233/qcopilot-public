@@ -1,0 +1,90 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qcopilot-prometheus-rules
+  labels:
+    app.kubernetes.io/name: qcopilot
+    app.kubernetes.io/component: monitoring
+data:
+  qcopilot-alerts.yaml: |
+    groups:
+      - name: qcopilot.api
+        rules:
+          - alert: QCopilotApiErrorRateHigh
+            expr: |
+              (
+                sum(rate(qcopilot_http_responses_total{status_class=~"5xx"}[5m]))
+                /
+                clamp_min(sum(rate(qcopilot_http_responses_total[5m])), 1)
+              ) > 0.05
+            for: 10m
+            labels:
+              severity: warning
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 30m
+            annotations:
+              summary: QCopilot API 5xx rate is above 5%
+              runbook: https://qcopilot.example.com/runbooks/api-error-rate
+          - alert: QCopilotApiLatencyHigh
+            expr: max(qcopilot_request_latency_ms_p95{path=~"/api/v1/.*"}) > 2000
+            for: 10m
+            labels:
+              severity: warning
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 30m
+            annotations:
+              summary: QCopilot API p95 latency is above 2 seconds
+              runbook: https://qcopilot.example.com/runbooks/api-latency
+          - alert: QCopilotRateLimiterUnavailable
+            expr: increase(qcopilot_http_rejections_total{reason="rate_limiter_unavailable"}[5m]) > 0
+            for: 5m
+            labels:
+              severity: critical
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 15m
+            annotations:
+              summary: QCopilot rejected requests because shared Redis limiting is unavailable
+              runbook: https://qcopilot.example.com/runbooks/redis-rate-limit
+      - name: qcopilot.workers
+        rules:
+          - alert: QCopilotCeleryFailureRateHigh
+            expr: |
+              (
+                sum(rate(qcopilot_celery_task_failures_total[10m]))
+                /
+                clamp_min(sum(rate(qcopilot_celery_tasks_total[10m])), 1)
+              ) > 0.10
+            for: 10m
+            labels:
+              severity: warning
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 30m
+            annotations:
+              summary: QCopilot Celery task failure rate is above 10%
+              runbook: https://qcopilot.example.com/runbooks/celery-failures
+          - alert: QCopilotOutboxRetrying
+            expr: increase(qcopilot_outbox_retries_total[10m]) > 0
+            for: 10m
+            labels:
+              severity: warning
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 30m
+            annotations:
+              summary: QCopilot outbox messages are retrying
+              runbook: https://qcopilot.example.com/runbooks/outbox
+          - alert: QCopilotQueueBacklogHigh
+            expr: max(rabbitmq_queue_messages_ready{queue=~"gis\\.default|gis\\.qgis|knowledge\\.default|mcp\\.local|report\\.default|report\\.render"}) > 100
+            for: 10m
+            labels:
+              severity: warning
+              service: qcopilot
+              owner: platform-oncall
+              response_window: 30m
+            annotations:
+              summary: QCopilot Celery queue backlog is above 100 messages
+              runbook: https://qcopilot.example.com/runbooks/queue-backlog

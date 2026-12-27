@@ -1,0 +1,41 @@
+/* Shared interaction and layout rules for the Dify-shaped knowledge module. */
+:where(.dify-knowledge-page, .dify-create-page, .dify-workspace-page, .dify-document-page) {
+  min-width: 0;
+  color: var(--q-kb-text);
+  background: var(--q-kb-page);
+}
+
+:where(.dify-workspace-page, .dify-document-page) {
+  --q-kb-page-gutter: max(24px, calc((100% - var(--q-kb-content-max)) / 2));
+}
+
+:where(
+  .dify-primary-button,
+  .dify-secondary-button,
+  .dify-back,
+  .dify-link-button,
+  .dify-card-actions button,
+  .dify-segment-head button,
+  .dify-editor header button
+):focus-visible {
+  outline: 2px solid var(--q-kb-focus);
+  outline-offset: 2px;
+}
+
+:where(.dify-search, .dify-editor input, .dify-editor textarea, .dify-metadata-field input):focus-within {
+  border-color: var(--q-kb-focus) !important;
+  box-shadow: 0 0 0 3px var(--q-kb-primary-soft);
+}
+
+:where(.dify-dataset-card, .dify-table-card, .dify-form-card, .dify-segment-card, .dify-document-sidebar) {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.dify-dataset-card, .dify-table-card, .dify-form-card, .dify-segment-card, .dify-document-sidebar) {
+    transition: none;
+  }
+}
