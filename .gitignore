@@ -1,5 +1,5 @@
 node_modules/
-dist/
+/dist/
 __pycache__/
 *.pyc
 .venv/
@@ -8,9 +8,9 @@ venv/
 .env.*
 !.env.example
 !*.env.example
-runtime/
-data/
-logs/
+/runtime/
+/data/
+/logs/
 *.log
 *.db
 *.sqlite*
